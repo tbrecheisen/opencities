@@ -1,0 +1,202 @@
+{
+  "id": "us/bountiful",
+  "name": "Bountiful",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Bountiful",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "Bountiful",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "Bountiful",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "Bountiful",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Bountiful",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "Bountiful",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "Bountiful",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "Bountiful",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.8555,
+    -111.868
+  ],
+  "reach": 5600,
+  "population": 45762,
+  "populationSource": "https://www.openstreetmap.org/relation/198726",
+  "qualifies": "Bountiful has about 45,762 people.",
+  "osm": "relation/198726",
+  "wikidata": "Q483219",
+  "style": "salt-lake-city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1120,
+    2576,
+    5880
+  ],
+  "photoSpots": {
+    "near": [
+      40.8829,
+      -111.8468
+    ],
+    "mid": [
+      40.8829,
+      -111.8468
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 25842,
+    "drawn": 27283,
+    "recorded": 1220,
+    "floors": 150,
+    "guessed": 25913,
+    "sections": 1490,
+    "bridges": 88,
+    "trees": 89139,
+    "mappedTrees": 292,
+    "canopy": 60699,
+    "measured": 23533,
+    "notMeasured": 3742
+  },
+  "relief": 987,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      40.883055,
+      -111.846603
+    ],
+    "facing": 215,
+    "distance": 330,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      40.88285,
+      -111.8478
+    ],
+    "facing": 80,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w34123466","name":"Bountiful Utah Temple","names":{"zh":"猶他邦蒂富爾聖殿","es":"Templo de Bountiful","fr":"Temple mormon de Bountiful","de":"Bountiful-Utah-Tempel","pt":"Templo de Bountiful"}},
+    {"id":"w36806256","name":"Bountiful Tabernacle","names":{}},
+    {"id":"w35046692","name":"Bountiful City Hall"},
+    {"id":"w412578823","name":"Bountiful History Museum"},
+    {"id":"w35452021","name":"South Davis Recreation Center"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-temple-grounds.mjs",
+      "used": "Shape of Bountiful Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-temple.mjs",
+      "used": "Shape of Bountiful Utah Temple"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2016 laser scan"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2016 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}
