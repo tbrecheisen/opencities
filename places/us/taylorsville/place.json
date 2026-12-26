@@ -1,0 +1,204 @@
+{
+  "id": "us/taylorsville",
+  "name": "Taylorsville",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Taylorsville",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "Taylorsville",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "Taylorsville",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "Taylorsville",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Тэйлорсвилл",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "Taylorsville",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "Taylorsville",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.6695,
+    -111.945
+  ],
+  "reach": 5500,
+  "population": 58048,
+  "populationSource": "https://www.openstreetmap.org/relation/198766",
+  "qualifies": "Taylorsville has about 58,048 people.",
+  "osm": "relation/198766",
+  "wikidata": "Q52475",
+  "style": "salt-lake-city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1100,
+    2530,
+    5775
+  ],
+  "photoSpots": {
+    "near": [
+      40.6669,
+      -111.9542
+    ],
+    "mid": [
+      40.6669,
+      -111.9542
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 79375,
+    "drawn": 44200,
+    "recorded": 76,
+    "floors": 301,
+    "guessed": 43823,
+    "sections": 882,
+    "bridges": 288,
+    "trees": 88301,
+    "mappedTrees": 13209,
+    "joined": 38073,
+    "blocks": 29649,
+    "canopy": 27033,
+    "measured": 72674,
+    "notMeasured": 1169
+  },
+  "relief": 130,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      40.666627,
+      -111.954672
+    ],
+    "facing": 75,
+    "distance": 300,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      40.6669,
+      -111.9554
+    ],
+    "facing": 85,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {"id":"w1217873875","name":"Taylorsville Utah Temple","names":{"es":"Templo de Taylorsville"}},
+    {"id":"w33109355","name":"Utah Olympic Oval","names":{"zh":"猶他奧林匹克橢圓體育館","es":"Utah Olympic Oval","fr":"Utah Olympic Oval","ja":"ユタ・オリンピックオーバル","de":"Utah Olympic Oval","ko":"유타 올림픽 오벌","ru":"Олимпийский овал Юты","id":"Oval Olimpiade Utah","tr":"Utah Olympic Oval"}},
+    {"id":"w224500324","name":"West Valley City Hall"},
+    {"id":"w33620007","name":"Valley Fair Mall"},
+    {"id":"w224267035","name":"Desert Star Playhouse","names":{"zh":"沙漠之星劇院","es":"Desert Star Theater","fr":"Desert Star Theater","de":"Desert Star Theater"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taylorsville-temple-grounds.mjs",
+      "used": "Shape of Taylorsville Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taylorsville-temple.mjs",
+      "used": "Shape of Taylorsville Utah Temple"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2016 laser scan"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2016 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}
