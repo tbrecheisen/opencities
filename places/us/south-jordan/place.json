@@ -1,0 +1,216 @@
+{
+  "id": "us/south-jordan",
+  "name": "South Jordan",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "South Jordan",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "South Jordan",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "South Jordan",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "South Jordan",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "South Jordan",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "South Jordan",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "South Jordan",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "South Jordan",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.5755,
+    -111.958
+  ],
+  "reach": 5500,
+  "population": 77487,
+  "populationSource": "https://www.openstreetmap.org/relation/198768",
+  "qualifies": "South Jordan has about 77,487 people.",
+  "osm": "relation/198768",
+  "wikidata": "Q52467",
+  "style": "salt-lake-city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1100,
+    2530,
+    5775
+  ],
+  "photoSpots": {
+    "near": [
+      40.5662,
+      -111.9314
+    ],
+    "mid": [
+      40.5662,
+      -111.9314
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 58844,
+    "drawn": 44200,
+    "recorded": 97,
+    "floors": 844,
+    "guessed": 43259,
+    "sections": 710,
+    "bridges": 199,
+    "trees": 85124,
+    "mappedTrees": 10673,
+    "joined": 17997,
+    "blocks": 14509,
+    "canopy": 23878,
+    "measured": 57782,
+    "notMeasured": 905
+  },
+  "relief": 177,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      40.5662,
+      -111.9314
+    ],
+    "facing": 75,
+    "distance": 360,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      40.5662,
+      -111.9329
+    ],
+    "facing": 85,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w202900811","name":"Jordan River Utah Temple","names":{"zh":"猶他喬丹河聖殿","es":"Templo de Jordan River","fr":"Temple mormon de Jordan River","de":"Jordan-River-Utah-Tempel","pt":"Templo de Jordan River"}},
+    {"id":"w202774759","name":"Oquirrh Mountain Utah Temple","names":{"zh":"猶他奧克爾山聖殿","es":"Templo del Monte Oquirrh","fr":"Temple mormon d'Oquirrh Mountain","pt":"Templo de Oquirrh Mountain"}},
+    {"id":"w38598627","name":"Megaplex at The District","names":{"es":"Megaplex 20 at The District","fr":"Megaplex 20 at The District","de":"Megaplex 20 at The District"}},
+    {"id":"w321416285","name":"Pioneer Hall","names":{}},
+    {"id":"w224194963","name":"Gardner Village"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/jordan-river-temple-grounds.mjs",
+      "used": "Shape of Jordan River Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/jordan-river-temple.mjs",
+      "used": "Shape of Jordan River Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/oquirrh-temple-grounds.mjs",
+      "used": "Shape of Oquirrh Mountain Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/oquirrh-temple.mjs",
+      "used": "Shape of Oquirrh Mountain Utah Temple"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2016 laser scan"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2016 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}
