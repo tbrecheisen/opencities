@@ -1,0 +1,202 @@
+{
+  "id": "us/draper",
+  "name": "Draper",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Draper",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "Draper",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "Draper",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "Draper",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Draper",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "Draper",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "Draper",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "Draper",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.515,
+    -111.856
+  ],
+  "reach": 5000,
+  "population": 44103,
+  "populationSource": "https://www.openstreetmap.org/relation/198772",
+  "qualifies": "Draper has about 44,103 people.",
+  "osm": "relation/198772",
+  "wikidata": "Q482888",
+  "style": "salt-lake-city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      40.4957,
+      -111.8407
+    ],
+    "mid": [
+      40.4957,
+      -111.8407
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 26936,
+    "drawn": 28389,
+    "recorded": 1202,
+    "floors": 153,
+    "guessed": 27034,
+    "sections": 636,
+    "bridges": 87,
+    "trees": 89647,
+    "mappedTrees": 2023,
+    "canopy": 34059,
+    "measured": 27945,
+    "notMeasured": 441
+  },
+  "relief": 1019,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      40.4956,
+      -111.8407
+    ],
+    "facing": 140,
+    "distance": 330,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      40.4962,
+      -111.8412
+    ],
+    "facing": 150,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w203839867","name":"Draper Utah Temple","names":{"zh":"猶他德雷珀聖殿","es":"Templo de Draper","fr":"Temple mormon de Draper","pt":"Templo de Draper"}},
+    {"id":"w36316225","name":"IKEA Draper"},
+    {"id":"w210292828","name":"Draper Library","names":{}},
+    {"id":"w1078361362","name":"Draper Historic Theatre"},
+    {"id":"w822903042","name":"Draper Recreation Center"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-temple-grounds.mjs",
+      "used": "Shape of Draper Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-temple.mjs",
+      "used": "Shape of Draper Utah Temple"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2016 laser scan"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2016 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}
