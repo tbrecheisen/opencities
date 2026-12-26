@@ -1,0 +1,300 @@
+{
+  "id": "us/salt-lake-city",
+  "name": "Salt Lake City",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "盐湖城",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Salt Lake City",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Salt Lake City",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "ソルトレイクシティ",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Salt Lake City",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Salt Lake City",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Salt Lake City",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "솔트레이크시티",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "सॉल्ट लेक सिटी",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Salt Lake City",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Солт-Лейк-Сити",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "סולט לייק סיטי",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Salt Lake City",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "سولت ليك",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Kota Salt Lake",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Salt Lake City",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Thành phố Salt Lake",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Salt Lake City",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "ซอลต์เลกซิตี",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.762,
+    -111.873
+  ],
+  "reach": 5300,
+  "population": 200133,
+  "populationSource": "https://www.openstreetmap.org/relation/198770",
+  "qualifies": "Salt Lake City has about 200,133 people.",
+  "osm": "relation/198770",
+  "wikidata": "Q23337",
+  "style": "salt-lake-city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1060,
+    2438,
+    5565
+  ],
+  "photoSpots": {
+    "near": [
+      40.7685,
+      -111.8912
+    ],
+    "mid": [
+      40.7665,
+      -111.883
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 70518,
+    "drawn": 44200,
+    "recorded": 153,
+    "floors": 1492,
+    "guessed": 42555,
+    "sections": 2706,
+    "bridges": 501,
+    "trees": 86686,
+    "mappedTrees": 25947,
+    "joined": 29114,
+    "blocks": 19850,
+    "canopy": 45308,
+    "measured": 63109,
+    "notMeasured": 915
+  },
+  "relief": 675,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      40.77045,
+      -111.8916
+    ],
+    "facing": 83,
+    "distance": 380,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      40.770435,
+      -111.890955
+    ],
+    "facing": 268,
+    "rise": -0.24
+  },
+  "landmarks": [
+    {"id":"r15568838","name":"Salt Lake Temple","names":{"zh":"盐湖城圣殿","es":"Templo de Salt Lake","fr":"Temple de Salt Lake City","de":"Salt-Lake-Tempel","pt":"Templo de Salt Lake","it":"Tempio di Salt Lake","ko":"솔트레이크 성전","pl":"Salt Lake Temple","ru":"Храм Солт-Лейк","he":"מקדש סולט לייק","fi":"Salt Laken temppeli"}},
+    {"id":"w32920861","name":"Utah State Capitol","names":{"zh":"犹他州议会大厦","es":"Capitolio del Estado de Utah","fr":"Capitole de l'État de l'Utah","ja":"ユタ州会議事堂","pt":"Capitólio Estadual do Utah","it":"Campidoglio","ru":"Капитолий штата Юта","he":"קפיטול מדינת יוטה"}},
+    {"id":"w33155164","name":"City and County Building","names":{"zh":"鹽湖城市政廳","fr":"Salt Lake City and County Building","de":"Salt Lake City and County Building"}},
+    {"id":"w154223785","name":"Natural History Museum of Utah","names":{"zh":"猶他自然歷史博物館","fr":"Musée d'histoire naturelle de l'Utah","ja":"ユタ自然史博物館","de":"Natural History Museum of Utah","pt":"Museu de História Natural de Utah"}},
+    {"id":"w33632892","name":"Rice-Eccles Stadium","wikidata":"Q922761","names":{"zh":"赖斯-埃克尔斯体育场","es":"Rice-Eccles Stadium","fr":"Rice-Eccles Stadium","ja":"ライス・エクルズ・スタジアム","de":"Rice-Eccles Stadium","pt":"Rice Eccles Stadium","it":"Rice-Eccles Stadium","ko":"라이스-에클레스 스타디움","pl":"Rice-Eccles Stadium","ru":"Райс-Экклс","fi":"Rice-Eccles Stadium","ar":"ملعب رايس إكليس","id":"Stadion Rice–Eccles","vi":"Sân vận động Rice-Eccles","th":"สนามกีฬาไรซ์-เอ็กเคิลส์"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/salt-lake-temple.mjs",
+      "used": "Shape of Salt Lake Temple"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2016 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/temple-square.mjs",
+      "used": "Shape of Temple Square gardens"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/utah-capitol.mjs",
+      "used": "Shape of Utah State Capitol"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/salt-lake-city-hall.mjs",
+      "used": "Shape of Salt Lake City and County Building"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/salt-lake-tabernacle.mjs",
+      "used": "Shape of Salt Lake Tabernacle"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/salt-lake-assembly-hall.mjs",
+      "used": "Shape of Assembly Hall"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/madeleine-cathedral.mjs",
+      "used": "Shape of Cathedral of the Madeleine"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/hotel-utah.mjs",
+      "used": "Shape of Joseph Smith Memorial Building"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/union-pacific-depot.mjs",
+      "used": "Shape of Union Pacific Depot"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/conference-center.mjs",
+      "used": "Shape of Conference Center"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/church-office-building.mjs",
+      "used": "Shape of Church Office Building"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/walker-center.mjs",
+      "used": "Shape of Walker Center"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/salt-lake-library.mjs",
+      "used": "Shape of Salt Lake City Public Library"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/delta-center.mjs",
+      "used": "Shape of Delta Center"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/rice-eccles-stadium.mjs",
+      "used": "Shape of Rice-Eccles Stadium"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/natural-history-museum.mjs",
+      "used": "Shape of Natural History Museum of Utah"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2016 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "beacons": [
+    {
+      "at": [
+        40.765296,
+        -111.890752
+      ],
+      "low": 69.5,
+      "high": 88.5,
+      "wide": 7,
+      "source": "https://www.ksl.com/article/2903661/historic-weather-tower-lights-up-skyline"
+    }
+  ]
+}
