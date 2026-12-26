@@ -139,6 +139,11 @@ export const CITIES = [
     box: [35.9, -115.42, 36.36, -114.88], outlines: overturePieces, houses: unmapped,
     source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints", license: "ODbL-1.0", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
   },
+  // The Salt Lake valley, from Bountiful to Draper, under the Wasatch Range, which goes on past every map's edge.
+  {
+    box: [40.4, -112.15, 40.98, -111.7], outlines: overturePieces, houses: unmapped, mountains: true,
+    source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints", license: "ODbL-1.0", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
+  },
 ];
 const cityAt = ([lat, lon]) => CITIES.find(({ box: [s, w, n, e] }) => lat > s && lat < n && lon > w && lon < e);
 

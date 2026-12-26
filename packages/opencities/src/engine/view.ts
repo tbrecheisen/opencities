@@ -185,7 +185,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   const fromWhole = async (streaming = false) => {
     const [scene, edits] = await Promise.all([prefetched ?? canonical(streaming ? plan?.sceneIntegrity : undefined), allEdits(), factsLoaded()]);
     life.signal.throwIfAborted();
-    return cut(applyEdits(scene, edits, place.center), place.center, tiles, (b) => howKnown(b, facts, edits), streaming);
+    return cut(applyEdits(scene, edits, place.center), place.center, tiles, (b) => howKnown(b, facts, edits), streaming, STYLES[place.style]?.wings);
   };
   const localSquares = () => (local ??= fromWhole());
   let spare: ReturnType<typeof fromWhole> | null = null;
@@ -265,7 +265,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   if (gone()) { disposeRenderer(); life.signal.throwIfAborted(); }
   const from = (a: [number, number]): [number, number] => { const [x, y] = flatten(place.center)(a); return [x / 2, y / 2]; }, { near, mid } = place.photoSpots ?? {};
   const taken = { ...(near && { near: from(near) }), ...(mid && { mid: from(mid) }) }, looked = [near, mid, place.view?.at, place.walk?.at].flatMap((a) => (a ? [from(a)] : [])).map(([x, y]): [number, number] => [x, -y]);
-  const extras = { base: folder, photos: place.photos, spots: taken, ...(place.photoSpots && looked.length && { focus: looked }), left: drivesLeft(place.id), ...(place.lit && { lights: place.center }), first: Boolean(plan), stream: streaming, scenery: streaming ? sceneryPlan(plan?.scenery, Boolean(place.photos)) : undefined };
+  const extras = { base: folder, photos: place.photos, spots: taken, ...(place.photoSpots && looked.length && { focus: looked }), left: drivesLeft(place.id), ...(place.lit && { lights: place.center }), ...(place.merry && { christmas: place.center }), ...(place.beacons && { beacons: { center: place.center, list: place.beacons } }), first: Boolean(plan), stream: streaming, scenery: streaming ? sceneryPlan(plan?.scenery, Boolean(place.photos)) : undefined };
   const city = await buildCity(data, STYLES[place.style] ?? STYLES.city, extras, breath).catch((error) => {
     disposeRenderer(); throw error;
   });
@@ -652,12 +652,13 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     if (!streaming) person?.resurface(walls());
     wake();
   };
+  const tops = new Set((place.landmarks ?? []).flatMap((l) => [l.id, ...(l.also ?? [])]));
   const closeUp = (rows?: Rows) => {
     for (const [index, m] of rows?.m ?? []) {
       if (!m.near || !m.name) continue;
       const box = new THREE.Box3(), sum = [0, 0, 0];
       for (let i = 0; i < m.corners.length; i += 3) { for (const j of [0, 1, 2]) sum[j] += m.corners[i + j]; box.expandByPoint(new THREE.Vector3(sum[0] / 10, sum[1] / 10, -sum[2] / 10)); }
-      sights.push({ index, name: m.name, at: new THREE.Vector3(m.near[0] / 10, m.foot / 10, -m.near[1] / 10), box });
+      sights.push({ index, name: m.name, at: new THREE.Vector3(m.near[0] / 10, m.foot / 10, -m.near[1] / 10), box, famous: tops.has(String(m.id)) });
     }
     for (const [group, name, triangles] of rows?.x ?? []) {
       const plain = rows!.p.filter((p) => p[8] === group), box = new THREE.Box3();
@@ -674,7 +675,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     if (!sights.length || !opened || looking || gone()) return;
     looking = true;
     const epoch = closeEpoch;
-    import("./near.ts").then(({ nearby }) => { if (!gone() && epoch === closeEpoch) { close = nearby(sights, `${folder}/near`, city.closeUp, wake); wake(); } }, () => {});
+    import("./near.ts").then(({ nearby }) => { if (!gone() && epoch === closeEpoch) { close = nearby(sights, `${folder}/near`, city.closeUp, wake, prepared); wake(); } }, () => {});
   };
   const dropCloseUp = (rows: Rows) => {
     const before = sights.length;
@@ -728,6 +729,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     close?.step(renderer, camera);
     // Both eyes share one picture, which the cut between two maps can't follow yet, so a headset shows this map alone.
     if (headset) { for (const t of tags) t.node.style.visibility = "hidden"; city.clip(camera.position, city.far.value); return renderer.render(city.scene, headset.eyes); }
+    city.before(renderer);
     if (next) {
       const riding = Boolean(person || vehicle?.frame);
       next.look(camera, look, riding ? 2200 : 900 + cam.distance * 2);
@@ -1059,7 +1061,10 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     city.dispose();
     disposeRenderer();
   };
+  /** Has the graphics chip prepare its shaders in the background. Windows needs a second or more for them, and the first picture would freeze the page meanwhile. */
+  const prepared = () => (next?.teach(city.scene), Promise.race([renderer.compileAsync(city.scene, camera).catch(() => {}), new Promise((r) => setTimeout(r, 4000))]));
   try {
+    void prepared();
     if (streaming) {
       for (const step of city.first()) { step(); await breath(); life.signal.throwIfAborted(); }
       buildingStream = stream({ budget: city.closeUp.small ? 90_000_000 : 150_000_000, requests: 6, load: loadSquare, mount: mountSquare, change });
@@ -1102,7 +1107,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     life.signal.throwIfAborted();
     view.addEventListener("webglcontextrestored", () => { city.restore(renderer, wake); next?.restore(); wake(); });
     await city.load(renderer, () => { reportError(); wake(); }, breath);
-    await breath();
+    await prepared();
     life.signal.throwIfAborted();
   } catch (error) {
     dispose();

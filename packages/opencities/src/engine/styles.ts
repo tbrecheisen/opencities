@@ -58,6 +58,8 @@ export const STYLES: Record<string, Look> = {
   desert: { walls: ["#cdb496", "#b99a7b", "#dccbb3", "#a98a70", "#c4ab8e", "#e3d8c7"], roofs: ["#d9d4ca", "#c0b7a9", "#a97c5c"], ground: "#b3a288", road: "#6d6a68", green: "#73824f", tiles: ["#a8674a", "#b4785a", "#94614c", "#b08a6c", "#bfa184"] },
   // Sand and cream stucco, pale concrete and some bronze and blue-gray glass, with white flat roofs, and clay and tan tiles on the houses, on dry desert ground.
   "las-vegas": { walls: ["#d9c7aa", "#e4dac8", "#c2a582", "#cfc3b2", "#b8977a", "#a98f73", "#d3cdc3"], roofs: ["#dedad2", "#c8c1b5", "#aca69b"], ground: "#b5a68f", road: "#6a6867", green: "#6f7f4c", tiles: ["#a8765a", "#b58a6c", "#98694f", "#b99f84", "#8f7a68"], glass: 0.45 },
+  // Red, brown and buff brick bungalows, gray granite, cream stucco and blue-gray glass, under gray and brown shingles, with dry oak and grass on the foothills of the Wasatch.
+  "salt-lake-city": { walls: ["#a2644c", "#c9b498", "#8c5544", "#d9d0c0", "#b98d6c", "#b9b7b0", "#e4ded2"], roofs: ["#a9a7a1", "#8d8c89", "#c6c3bb"], ground: "#a3a08c", road: "#646568", green: "#5f7d44", tiles: ["#6b6c6f", "#7d6a5c", "#585b60", "#8b7665", "#8f8b86"], wild: "#8d8763", glass: 0.6, rock: "#8f8a80", clear: 30_000, wings: true, spruces: 0.3, streets: 0.86 },
   // Warm Mesopotamian buff brick, sandstone and pale plaster with flat sand roofs and date-palm green parks.
   baghdad: { walls: ["#d4c09e", "#c4ab85", "#dfd3be", "#b89b78", "#cbb694", "#e5ddd0"], roofs: ["#c8bfae", "#b3aa9a", "#d6cfc2"], ground: "#b5a68c", road: "#6b6865", green: "#5c7544", glass: 0.2 },
   // Warm Karbala buff brick, sandstone and cream plaster with flat desert roofs and date-palm oasis greens.

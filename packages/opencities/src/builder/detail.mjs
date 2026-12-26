@@ -4,8 +4,8 @@ import { MeshoptEncoder, MeshoptSimplifier as M } from "meshoptimizer";
 import sharp from "sharp";
 
 /** The kinds of surface, by number, as the viewer draws them. A lit picture glows after dark, as a clock face does. */
-export const SURFACES = ["stone blocks", "smooth stone", "brick", "slate or lead", "paint", "metal", "gold", "dull", "glass", "lamp", "lit picture", "picture", "neon"];
-const PICTURE = 10, NEON = 12, LAMP = 9, GLASS = 8;
+export const SURFACES = ["stone blocks", "smooth stone", "brick", "slate or lead", "paint", "metal", "gold", "dull", "glass", "lamp", "lit picture", "picture", "neon", "floodlit stone"];
+const PICTURE = 10, NEON = 12, FLOOD = 13, LAMP = 9, GLASS = 8;
 /** At most this many triangles in the detailed shape, the one for phones and the light one. */
 const MOST = 250_000, PHONE = 45_000, LIGHT = 5000;
 /** A surface's number keeps its picture above the lowest four bits. */
@@ -226,7 +226,7 @@ export async function lightShape(s) {
 async function lighter(s, error) {
   await M.ready;
   M.useExperimentalFeatures = true;
-  const far = unpictured(s, () => true), plain = { ...far, kind: far.kind.map((k) => (k === GLASS || k === LAMP ? k : k === NEON ? LAMP : 0)) };
+  const far = unpictured(s, () => true), plain = { ...far, kind: far.kind.map((k) => (k === GLASS || k === LAMP || k === FLOOD ? k : k === NEON ? LAMP : 0)) };
   let glass = 0, all = 0;
   for (let t = 0; t < s.kind.length; t++) { const [a, b, c] = [0, 3, 6].map((k) => s.position.slice(t * 9 + k, t * 9 + k + 3)), size = length(crossOf(a, b, c)); all += size; if (s.kind[t] === GLASS) glass += size; }
   const m = fewer(plain, LIGHT, error, { colors: 18, crumbs: 0.1 }), at = new Map(), corners = [], groups = new Map();
@@ -234,7 +234,7 @@ async function lighter(s, error) {
     const three = [0, 1, 2].map((k) => { const p = m.position.slice(t * 9 + k * 3, t * 9 + k * 3 + 3), q = [Math.round(p[0] * 10), Math.round(p[1] * 10), Math.round(-p[2] * 10)], key = q.join(); if (!at.has(key)) { at.set(key, corners.length); corners.push(q); } return at.get(key); });
     if (three[0] === three[1] || three[1] === three[2] || three[0] === three[2]) continue;
     // Only a building that is mostly glass is drawn as a glass front. Panes in a wall are just dark.
-    const key = `#${hex(m.color[t * 3])} ${m.kind[t] === GLASS && glass > all * 0.4 ? "glass" : m.kind[t] === LAMP ? "lit" : "plain"}`;
+    const key = `#${hex(m.color[t * 3])} ${m.kind[t] === GLASS && glass > all * 0.4 ? "glass" : m.kind[t] === LAMP ? "lit" : m.kind[t] === FLOOD ? "flood" : "plain"}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(...three);
   }

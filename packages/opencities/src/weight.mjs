@@ -16,7 +16,7 @@ export const MOST = 250e6;
 
 /** The bytes that one map's buildings, landmarks and raised roads take. */
 export function weightOf(data, center, look, stream = false) {
-  const ground = groundOf(data.hills), known = () => 0, { base, spots, rows } = cut(data, center, look.tiles, known, stream);
+  const ground = groundOf(data.hills), known = () => 0, { base, spots, rows } = cut(data, center, look.tiles, known, stream, look.wings);
   let bytes = 0;
   const add = (g) => { compact(g); for (const a of [g.index, ...Object.values(g.attributes)]) bytes += a.array.byteLength; };
   const roads = decksOf(base.decks ?? [], look.road, base.deckColors, { ground, banks: base.banks ?? (base.posts && []), posts: base.posts });

@@ -3,9 +3,9 @@ import { type Car, clearAhead, copyTraffic, joined, lanesOf, moveCars, type Road
 import { buildLight, type Time } from "./light.ts";
 import { BAY, facadeOf, pairs, rollOf } from "./facades.ts";
 import { compact, cornersOf, letGo } from "./corners.ts";
-import { CONTRIBUTED } from "./data.ts";
+import { CONTRIBUTED, flatten } from "./data.ts";
 import { type Part, partGeometry } from "./parts.ts";
-import { buildDetail, type Extras } from "./detail.ts";
+import { buildDetail, type Extras, unseen } from "./detail.ts";
 import type { Piece } from "./explore/roofs.ts";
 import { numbersOf, type Rows, type Spot } from "./squares.ts";
 import { type Model, modelGeometry } from "./models.ts";
@@ -218,7 +218,9 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const scene = new THREE.Scene();
   const time = { value: 0 }, scale = { value: 1 }, ballpark = { value: 0.04 };
   const light = buildLight();
-  const storm = { value: 0 }, snow = { value: 0 };
+  const storm = { value: 0 }, snow = { value: 0 }, merry = { value: 0 };
+  /** What stands on each square, kept so that Christmas lights can be hung on it. */
+  const homes: Rows[] = [];
   const tones = { value: ["#ff7a3d", "#ffc93c", "#5aa9ff", "#2fbf71"].map((c) => new THREE.Color(c)) }, helping = { value: 0 };
   let help = 0;
   const uFar = { value: 6000 };
@@ -230,7 +232,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   sky.renderOrder = -10;
   scene.add(sky);
 
-  const sun = { ...light.uniforms, uFar, uSnow: snow, uStorm: storm };
+  const sun = { ...light.uniforms, uFar, uSnow: snow, uStorm: storm, ...(extras.christmas && { uFestive: merry, uTime: time, uMiddle: { value: new THREE.Vector3(0, 0, 0) } }) };
   // The stencil lets each patch of ground darken only once, however many shadows cross it.
   const makeShadow = (vertexShader: string, geometry: THREE.BufferGeometry) => {
     const shadow = new THREE.Mesh(geometry, new THREE.ShaderMaterial({ vertexShader, fragmentShader: shadowFragment, uniforms: { ...light.uniforms, uStorm: storm, uFar, uGrown: { value: 1 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp }));
@@ -257,7 +259,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const landmarks = new Map<number, Standing["solid"]>(), hidden = new Set<number>();
   let closed = false;
   const ground = groundOf(data.hills), decks = data.decks ?? [];
-  const detail = buildDetail({ ...extras, town: look.photo, conifers: look.conifers }, scene, () => Array.from(standing, (s) => s.solid.geometry), sun, ground, Boolean(data.hills), shadowOf);
+  const detail = buildDetail({ ...extras, town: look.photo, conifers: look.conifers, spruces: look.spruces }, scene, () => Array.from(standing, (s) => s.solid.geometry), sun, ground, Boolean(data.hills), shadowOf);
   const extra = { defines: detail.defines, uniforms: detail.uniforms };
 
   // Flat layers are painted in order without depth, so they never flicker against each other.
@@ -277,7 +279,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   let hills: ReturnType<typeof buildHills> | null = null;
   if (data.hills) {
     const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map(pairs)), color });
-    hills = buildHills(data.hills, [layer(data.land, look.ground), { ...layer(data.green, look.green), over: true }, layer(data.water, LIGHT.water), layer(data.islands, look.green), layer(data.piers, look.ground), { geometry: roadGeometry(data.roads), color: look.road, over: true }, { ...layer(data.stadiums.map(([, ...r]) => r), "#5f8746"), over: true }], { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock);
+    hills = buildHills(data.hills, [layer(data.land, look.ground), { ...layer(data.green, look.green), over: true }, layer(data.water, LIGHT.water), layer(data.islands, look.green), layer(data.piers, look.ground), { geometry: roadGeometry(data.roads), color: look.road, over: true }, { ...layer(data.stadiums.map(([, ...r]) => r), "#5f8746"), over: true }], { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock, look.streets);
     scene.add(hills.mesh);
     if (data.hills?.tunnels) scene.add(liningOf(data.hills.tunnels));
   } else {
@@ -299,6 +301,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   type Defines = { PAINT?: number; MODEL?: number };
   const paintOf = (defines: Defines, show = { value: 1 }) => new THREE.ShaderMaterial({ defines: { ...defines, ...extra.defines }, vertexShader: buildingVertex, fragmentShader: buildingFragment, uniforms: { ...lit, ...extra.uniforms, uShow: show }, side: THREE.DoubleSide, transparent: show.value < 1 });
   const skins = new Map<string, THREE.ShaderMaterial>(), paintFor = (defines: Defines) => { const key = Object.keys(defines).join(), p = skins.get(key) ?? paintOf(defines); skins.set(key, p); return p; };
+  for (const defines of [{}, { PAINT: 1 }, { PAINT: 1, MODEL: 1 }]) scene.add(unseen(paintFor(defines)));
   /** Squares that just arrived, on their way to fully visible. */
   const arriving = new Set<Standing>();
   const compactOf = (g: THREE.BufferGeometry) => { g.computeBoundingBox(); return compact(g); };
@@ -387,7 +390,9 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     }
     return out;
   };
-  const squareSteps = (spot: Spot, { b, p, t, m = [], x = [], k = {} }: Rows, put: (make: Standing["make"], defines: Defines, model?: number) => void) => {
+  const squareSteps = (spot: Spot, rows: Rows, put: (make: Standing["make"], defines: Defines, model?: number) => void) => {
+    const { b, p, t, m = [], x = [], k = {} } = rows;
+    if (extras.christmas && !homes.includes(rows)) homes.push(rows);
     const known = (id: string | 0) => k[id] ?? 0;
     const steps: (() => void)[] = [], step = (make: Standing["make"], defines: Defines, model?: number) => steps.push(() => put(make, defines, model));
     const own = { ...data, stadiums: [], buildings: b.map(([, ...rest]) => rest as SceneData["buildings"][number]) }, numbers = b.map(([n]) => n), heavy = new Set(x.map(([group]) => group)), sections = [...p.filter((r) => !heavy.has(r[8])), ...t];
@@ -464,6 +469,30 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     famous = neon(lights, extras.lights!, ground, { uNight: light.uniforms.uNight, uFar, uTime: time, uScale: scale }, detail.small, extras.base, { roads: data.roads, sun: { uSun: light.uniforms.uSun, uBeam: light.uniforms.uBeam, uShade: light.uniforms.uShade } }, true);
     famous.close(real);
     scene.add(famous.group);
+  };
+
+  // A tower that tells the weather: its four legs and the ring around its top.
+  const signal = { value: 0 }, told = (extras.beacons?.list ?? []).flatMap(({ at, low, high, wide }) => {
+    const [e, n] = flatten(extras.beacons!.center)(at), [x, z] = [e / 2, -n / 2], foot = ground(x, z), out: [number, number, number][] = [];
+    for (let i = 0; i <= 9; i++) for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const t = i / 9, r = (wide / 2) * (1 - 0.72 * t); out.push([x + a * r, foot + low + (high - low) * t, z + b * r]); }
+    return out;
+  });
+  const beacon = told.length ? lights(told.length, scale, signal) : null;
+  if (beacon) { told.forEach((p, i) => { beacon.geometry.attributes.position.setXYZ(i, ...p); beacon.geometry.attributes.aSize.setX(i, i % 40 > 35 ? 9 : 4.2); }); beacon.renderOrder = 21; scene.add(beacon); }
+  /** Blue when it is clear, and red for rain and snow. */
+  const tell = (w: "rain" | "snow" | null) => { if (!beacon) return; const c = beacon.geometry.attributes.aColor as THREE.BufferAttribute; for (let i = 0; i < told.length; i++) { if (w) c.setXYZ(i, 1, 0.09, 0.06); else c.setXYZ(i, 0.12, 0.36, 1); } c.needsUpdate = true; };
+  tell(null);
+
+  // Christmas lights. Nobody downloads them before the first night with snow.
+  let garlands: ReturnType<typeof import("./festive.ts").festive> | null = null, wished = 0;
+  const hangUp = async () => {
+    const [{ festive }, r] = await Promise.all([import("./festive.ts"), fetch(`${extras.base}/christmas.json`)]);
+    if (!r.ok) throw new Error(`Christmas: ${r.status}`);
+    const plan = (await r.json()) as import("./festive.ts").Christmas;
+    if (closed) return;
+    garlands = festive(plan, extras.christmas!, ground, { uFestive: merry, uFar, uTime: time, uScale: scale }, { squares: () => homes, posts: spots, roads: data.roads, small: detail.small });
+    if (plan.center) { const [e, n] = flatten(extras.christmas!)(plan.center.at); (sun as Record<string, THREE.IUniform>).uMiddle.value.set(e / 2, -n / 2, plan.center.within); }
+    scene.add(garlands.group);
   };
 
   // Traffic on the main roads.
@@ -580,6 +609,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       sky.position.copy(eye);
       detail.follow(eye, target, distance, worn);
       hills?.follow?.(eye, target, distance);
+      garlands?.follow(eye, target);
       const size = Math.max(1, distance / 430);
       for (const w of [rain.o, flakes.o]) {
         w.position.set(target.x, ground(target.x, target.z), target.z);
@@ -702,6 +732,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     },
     setWeather(w: "rain" | "snow" | null) {
       weather = w;
+      tell(w);
     },
     /** Moves the light and weather a step toward what was chosen. */
     settle(step: number) {
@@ -729,14 +760,24 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       const night = light.uniforms.uNight.value;
       ballpark.value = 0.04 + 0.5 * night;
       glow.value = night * 0.85;
+      // Snow makes it flash.
+      signal.value = Math.max(0, night - 0.1) * (weather === "snow" ? (time.value % 1.6 < 0.9 ? 1.1 : 0.06) : 1);
+      if (beacon) beacon.visible = night > 0.12;
       lamps.visible = night > 0.05;
       if (famous) famous.night(night > 0.02);
       // Names and round screens show by day too, once the city itself is up.
       else if (extras.lights && (night > 0.02 || time.value > 1.5) && !asked) { asked = 1; lightUp().catch(() => setTimeout(() => { asked = 0; }, 10_000)); }
+      if (extras.christmas) {
+        merry.value = Math.max(0, night * 1.6 - 0.6) * Math.max(0, snow.value * 1.6 - 0.6);
+        if (garlands) garlands.glow(merry.value);
+        else if (merry.value > 0.05 && !wished) { wished = 1; hangUp().catch(() => setTimeout(() => { wished = 0; }, 10_000)); }
+      }
       bulb.value = scale.value * (real ? 0.16 : 1);
     },
     /** After a picture is drawn: what a camera would add to a bright street at night. */
-    finish(renderer: THREE.WebGLRenderer) { famous?.finish(renderer); },
+    finish(renderer: THREE.WebGLRenderer) { if (garlands && merry.value > 0.02) garlands.finish(renderer); else famous?.finish(renderer); },
+    /** Before a picture is drawn: how large it is. */
+    before(renderer: THREE.WebGLRenderer) { garlands?.before(renderer); },
     update(dt: number) {
       time.value += dt;
       drive(dt);
@@ -752,6 +793,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       hills?.dispose();
       past?.dispose();
       famous?.dispose();
+      garlands?.dispose();
       for (const c of [near, far]) { c.body.dispose(); c.paint.dispose(); }
       scene.traverse((o) => {
         if (o instanceof THREE.Mesh || o instanceof THREE.Points || o instanceof THREE.LineSegments) {

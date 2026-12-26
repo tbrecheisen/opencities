@@ -24,9 +24,10 @@ export function within(border: Position[][], [lat, lon]: Position) {
     const ax = (ring[j][1] - lon) * wide, ay = (ring[j][0] - lat) * METERS, bx = (ring[i][1] - lon) * wide, by = (ring[i][0] - lat) * METERS, dx = bx - ax, dy = by - ay;
     if (ay > 0 !== by > 0 && 0 < ax - (ay * dx) / dy) is = !is;
     const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
-    near = Math.min(near, Math.hypot(ax + t * dx, ay + t * dy));
+    const x = ax + t * dx, y = ay + t * dy, far = x * x + y * y;
+    if (far < near) near = far;
   }
-  return is ? near : -near;
+  return is ? Math.sqrt(near) : -Math.sqrt(near);
 }
 
 /** Retain the last usable area and one warm or loading neighbor. */

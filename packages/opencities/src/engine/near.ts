@@ -5,7 +5,7 @@ import { nearFragment, nearVertex } from "./near-shaders.ts";
 
 /** What the city offers a detailed landmark: its light, and a way to put the plain shape away while the detailed one shows. */
 export type Host = { scene: THREE.Scene; small: boolean; skin: { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> }; swap: (index: number, detailed: boolean) => void; /** Shows a building's sections in place of its simple version, and returns how to put that back. */ sections: (index: number, parts: Part[], known: number) => () => void };
-export type Spot = { index: number; name: string; /** Its own spot in the scene. */ at: THREE.Vector3; box: THREE.Box3; /** A building made of sections, which are drawn like the rest of the city. */ sections?: { get: (signal: AbortSignal) => Promise<Part[]>; triangles: number; known: number } };
+export type Spot = { index: number; name: string; /** Its own spot in the scene. */ at: THREE.Vector3; box: THREE.Box3; /** One of the place's five best-known landmarks, which gets its detail before others that are as close. */ famous?: boolean; /** A building made of sections, which are drawn like the rest of the city. */ sections?: { get: (signal: AbortSignal) => Promise<Part[]>; triangles: number; known: number } };
 /** What detail takes on the graphics chip. */
 export type Cost = { triangles: number; bytes: number };
 type Head = { corners: number; faces: number; low: number[]; step: number; palette: string; drawn: number; picture: number; /** Where each picture is on the sheet. */ spots?: number[][] };
@@ -16,7 +16,7 @@ type Own = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; shado
 const NEAR = 560, GONE = 1000;
 
 /** How much detail may be open at once, on a phone and on a computer. The nearest buildings get it first. */
-export const ROOM = { small: { triangles: 140_000, bytes: 45e6 }, large: { triangles: 650_000, bytes: 250e6 } };
+export const ROOM = { small: { triangles: 140_000, bytes: 45e6 }, large: { triangles: 1_100_000, bytes: 250e6 } };
 /** What a landmark takes before its file has said so. */
 const GUESS = { small: { triangles: 45_000, bytes: 15e6 }, large: { triangles: 120_000, bytes: 50e6 } };
 /** Which of the open ones make room for the next, farthest first. Null when it has to wait, because closer ones fill the room. */
@@ -58,14 +58,16 @@ export function readNear(file: ArrayBuffer) {
 }
 
 /** Swaps a landmark's plain shape for its detailed one while the view is close, one download at a time. `spots` may grow as more of the map arrives. */
-export function nearby(spots: Spot[], folder: string, host: Host, wake: () => void) {
+export function nearby(spots: Spot[], folder: string, host: Host, wake: () => void, /** Resolves when the graphics chip is ready for everything in the scene. */ prepared: () => Promise<unknown> = async () => {}) {
   const shown = new Map<number, Shown>(), failed = new Set<number>(), eye = new THREE.Vector3(), device = host.small ? "small" : "large", costs = new Map<number, Cost>(), view = new THREE.Frustum();
   let loading: { spot: Spot; stop: AbortController } | null = null, gone = false;
   const away = (s: Spot) => s.box.distanceToPoint(eye);
   // A long building fills more of the screen, so its detail shows from farther away.
   const reach = (s: Spot) => NEAR + Math.max(...s.box.getSize(new THREE.Vector3()).toArray()) * 0.25;
+  /** How far away it counts as, when there isn't room for everything. Temple Square has seven detailed landmarks side by side, and people came for the temple. */
+  const rank = (s: Spot) => away(s) * (s.famous ? 0.35 : 1);
   /** What is on the screen comes first, then what is closest. */
-  const order = (s: Spot) => away(s) + (view.intersectsBox(s.box) ? 0 : 2000);
+  const order = (s: Spot) => rank(s) + (view.intersectsBox(s.box) ? 0 : 2000);
 
   const drop = (s: Shown) => {
     s.away();
@@ -75,7 +77,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
   const costOf = (s: Spot): Cost => costs.get(s.index) ?? (s.sections ? { triangles: s.sections.triangles, bytes: s.sections.triangles * 130 } : GUESS[device]);
   /** Closes farther ones until this one fits. */
   const fits = (spot: Spot) => {
-    const out = makeRoom([...shown.values()].map((s) => ({ s, cost: s.cost, far: away(s.spot) })), { cost: costOf(spot), far: away(spot) }, ROOM[device]);
+    const out = makeRoom([...shown.values()].map((s) => ({ s, cost: s.cost, far: rank(s.spot) })), { cost: costOf(spot), far: rank(spot) }, ROOM[device]);
     out?.forEach(({ s }) => drop(s));
     return Boolean(out);
   };
@@ -119,7 +121,12 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       mesh.scale.setScalar(head.step);
       mesh.renderOrder = 10;
       mesh.updateMatrixWorld();
+      // The plain shape stays until the graphics chip can draw this one, so nobody waits for it.
+      mesh.visible = false;
       host.scene.add(mesh);
+      await prepared();
+      if (gone || stop.signal.aborted || !fits(spot)) { host.scene.remove(mesh); for (const o of [g, material, sheet, blank, shadow]) o.dispose(); return; }
+      mesh.visible = true;
       shown.set(spot.index, { spot, cost: costOf(spot), own: { mesh, shadow, sun: new THREE.Vector3() }, away() { host.swap(spot.index, false); host.scene.remove(mesh); for (const o of [g, material, sheet, blank, shadow]) o.dispose(); } });
       host.swap(spot.index, true);
       wake();

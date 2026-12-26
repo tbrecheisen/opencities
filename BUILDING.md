@@ -95,6 +95,10 @@ What we have learned so far about building cities, towns and national parks, and
 
 ## Shapes
 
+- **Houses with wings.** One plain hip roof on every house made a suburb look like a board game, and an L-shaped house stayed flat. With `wings: true` in a style, `wingsOf` in `engine/parts.ts` divides each outline into up to four rectangles, and each gets its own gable or hip that stands out over the wall. It takes about half as much memory again, so check `npm run check` in a dense city.
+- **Draw a landmark's parts once.** Six temples around Salt Lake City share `site/scripts/art/temple-kit.mjs`: walls with real openings for their windows, moldings, battlements, pinnacles, statues and gardens. Look at the laser scan from above first, then at a photo beside a picture of the model, and fix the biggest difference each time.
+- **OpenStreetMap often knows a garden better than any photo.** It has 118 flower beds on Temple Square. Read the outlines from there and grow the beds in code.
+
 - The map often draws a landmark as one solid block. Salesforce Tower and Sutro Tower in San Francisco both came out that way and had to be redrawn from a scan.
 - A few correct sections look better than many guessed ones. Most buildings need fewer than ten.
 - Look for existing open models before you draw a landmark. Check the license, keep its notice in `DATA-LICENSE.md`, and test the model against a scan. An older model can be worse than a plain block.
@@ -148,6 +152,8 @@ What we have learned so far about building cities, towns and national parks, and
 - **A button that appears under a finger gets that finger's tap.** On a phone held sideways, one tap visited a landmark and also pressed "Next". That button now waits 0.4 seconds before it listens.
 
 ## Ground, photos and trees
+
+- **A garden that is newer than the scan.** Temple Square in Salt Lake City was rebuilt after its laser scan, so the scan's trees stood in the new walks. List the new ones in `planted.json`, with an outline where no old one may stand.
 
 - **Hills:** the builder keeps ground heights only when a place has at least 25 m of relief. Flat places get sharper streets and shadows without them.
 - **Mountains inside a city:** `mountains: true` on a city in `builder/records.mjs` gives it what parks have: ground every 20 m, bare rock on steep walls, no trees on cliffs, and hills past the map's edge. Rio needs it for Sugarloaf and Corcovado. San Francisco doesn't.
@@ -229,6 +235,8 @@ What we have learned so far about building cities, towns and national parks, and
 - **A dark wet road makes the lights brighter.** The Strip's road was the flattest thing in every picture. Dark asphalt that draws the signs out into streaks did more than any stronger light.
 - **One shader for each picture, and never wait for it.** On Windows a graphics chip needs seconds for a long shader. Twelve moving pictures in one stopped the page for 3 seconds, and even the next page for 12. Now each has its own small shader, `compileAsync` gets it ready in the background, and `engine/player.ts` draws the current picture once into a texture that the screen, the floor and the people all read. Measure with shaders the browser has never seen, because it keeps the old ones. Anything that builds more than a few milliseconds of shapes does it in steps, as `night` in `engine/neon.ts` does.
 - **Don't feed a height straight into a random number in a shader.** It differs a tiny bit from pixel to pixel, which turned lit windows into noise up close. Round it first.
+- **A whole city of Christmas lights costs almost nothing.** Salt Lake City has them when it snows at night, and any place can: add a `christmas.json`. `engine/festive.ts` hangs one string along every wall under a roof, about 500,000 of them. Each is a single flat strip that the graphics chip widens to at least two pixels, so a street far away stays a colored line instead of flickering. Bulbs exist only in the shader. Trees need no shapes at all: `treeFragment` finds the bulbs on each crown. Three things made it look real, in this order: each tree in one color, as on Temple Square, a soft glow on the snow under every home, and light that fades with distance, or 60,000 homes add up to a white band at the horizon. Hang the blocks around the view first, a few milliseconds at a time.
+- **Snow needs its streets.** All white, a city loses its grid. Where `christmas.json` is, plowed streets stay gray.
 - **Which windows, lamps and crowns are lit is made up.** They aren't records of the real buildings.
 
 ## Speed
@@ -259,7 +267,9 @@ How Paris got there, and what to keep doing:
 - **Use small numbers.** `compact` stores a corner in 36 to 40 bytes instead of 48 to 60. Positions stay exact.
 - **Unpack photos in the background,** and show a tiny one first. `picture` in `engine/detail.ts` does the first, and `prepare.mjs` makes the tiny ones.
 - **Write corners as steps from the one before.** Lawns, water and roads were most of what Warsaw downloads before it opens. `pack` in `engine/pack.ts` writes each corner as the change from the last one, and `unpack` gives back exactly the same numbers. It saves 0.1 to 0.5 MB in the places we measured.
+- **Turn the opening view toward the fewest squares.** A low view across a flat valley needs almost every square before the place opens. Salt Lake City first looked southeast over the whole valley: 91 squares and 3.0 s. The same temple with the mountains behind it needs about a third of them and opens in half the time. Try a few directions before you simplify anything: lighter far-away shapes for its landmarks saved 0.3 MB, but looked broken from 500 m.
 - **Let the smallest pieces of detailed houses wait.** Two rebuilt streets put hundreds of windows and chimneys in Warsaw's opening view. `smallOnes` in `engine/heavy.ts` puts them in `<square>-small.json`, which loads right after the first view. A place with few such houses isn't changed.
+- **Prepare shaders before the first picture.** On Windows the graphics driver needs a second or more for them, and the first picture froze the page meanwhile: 0.8 s in London and Paris, 1.1 s in Yosemite and 1.5 s in Salt Lake City. `prepared` in `engine/view.ts` starts them while the map still loads and waits for the rest before it opens, so a freeze is now about 0.2 s. "Opens in" grew by up to 0.6 s, but the first picture comes 0.2 to 0.7 s sooner. A material that joins later must be in the scene early, through `unseen` in `engine/detail.ts`, and anything that changes a material, such as the cut between two maps, must happen before it is prepared.
 - **Prove that it looks the same.** Compare pictures of the opening view, from above, at street level, at sunset and at night. Across the 13 places we had then, at most 0.05% of the pixels changed.
 
 Older lessons that still hold:

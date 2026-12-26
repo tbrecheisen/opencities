@@ -48,6 +48,7 @@ Two rules come first:
 | `npm run languages -- places/us/boston` | Add names in languages the site has learned since the place was built, and name its five landmarks in every language |
 | `npm run areas -- places/jp/tokyo` | Find the neighborhood of each named building again, in countries where streets have no names. `npm run new` already does this |
 | `npm run speed -- fr/paris` | Measure how fast a place opens and how much memory it takes, with the site running. Says when it is over a limit |
+| `npm run plant -- places/us/salt-lake-city` | Put the trees from `planted.json` on the map again. `new` and `measure` already do this |
 | `npm run border -- places/us/camden` | Read a city's border again. `npm run new` already does this |
 | `npm run elevation -- places/us/chicago` | Work out how high above the sea a map's zero is, when its ground heights don't say. `npm run new` already does this |
 | `npm run neighbors -- us/camden` | Check that a place lines up with the maps it overlaps |
@@ -75,6 +76,8 @@ Two rules come first:
 | `places/<country>/<place>/sights.json` | The pages of a park's named peaks and waterfalls, by OpenStreetMap node such as `n6256710614`. Made by a command. To correct one, fix it on OpenStreetMap or Wikidata and run the command again |
 | `places/<country>/<place>/lights.json` | The lights of a street that is famous after dark, such as the Las Vegas Strip: lit walls, signs, marquees, screens, bulbs, traffic, water and fountains. Loads only at night. Made by a script of its own, such as `site/scripts/art/las-vegas-lights.mjs`. The fields are explained in `engine/neon.ts` |
 | `places/<country>/<place>/lights-<name>.webp` | Pictures that `lights.json` shows, such as names in lights |
+| `places/<country>/<place>/christmas.json` | Turns on Christmas lights when someone chooses Snowy and Night together. Homes, trees and streets light up by themselves, and the file adds the strings and tall trees that someone hung by hand. Loads only then. Made with `site/scripts/art/christmas.mjs`, and explained in `engine/festive.ts` |
+| `places/<country>/<place>/planted.json` | Trees placed by hand, where a garden is newer than the laser scan. `npm run plant` puts them into `trees.bin`, and so do `new` and `measure` |
 | `packages/opencities/src/engine` | The 3D viewer (three.js) |
 | `packages/opencities/src/engine/explore` | Walking, driving and hovering around a city: the avatar, the car, collisions, streets up close, shop signs and the small map. Loaded only when someone walks |
 | `packages/opencities/src/engine/explore/rides`, `explore/gear` | What people can ride and fly with while roaming, besides the car and the jetpack. `explore/kit.ts` lists the choices |
@@ -188,7 +191,7 @@ So a city can have many detailed landmarks and still open quickly. `places/gb/lo
 - Export it as one glTF Binary file (`.glb`), with its pictures inside and without Draco or Meshopt compression. Blender can do this.
 - Use meters, with up as +Y, east as +X and north as -Z. Put its base at height 0. Use `--scale` and `--turn` (clockwise degrees) if it was made another way.
 - Its origin goes in the middle of the building. Use `--at "lat, lon"` to put it somewhere else. A tower that the map doesn't count as a building always needs it.
-- Name the materials after what they are, because the name decides the surface: `brick`, `ashlar` (stone blocks), `stone`, `concrete`, `slate`, `lead`, `copper`, `metal`, `gold`, `glass`, `paint`, `lamp` or `neon`. Stone joints, bricks and weathering are drawn for you, so plain colors are enough. `neon` glows after dark in its own color. Anything made of `lamp` glows after dark in a warm tone, from far away too, so it suits a tower that is lit at night.
+- Name the materials after what they are, because the name decides the surface: `brick`, `ashlar` (stone blocks), `stone`, `concrete`, `slate`, `lead`, `copper`, `metal`, `gold`, `glass`, `paint`, `lamp`, `neon` or `flood`. Stone joints, bricks and weathering are drawn for you, so plain colors are enough. `neon` glows after dark in its own color. `flood` is stone blocks by day that stand in white floodlight after dark, with every ledge still showing, for a church or a capitol lit from below. Anything made of `lamp` glows after dark in a warm tone, from far away too, so it suits a tower that is lit at night.
 - Use pictures for things such as clock faces and signs. A texture can repeat, up to 32 times across one triangle, and a model can have 16 pictures.
 - Use as much detail as you like. The command simplifies it to about 250,000 triangles for computers and 45,000 for phones. `npm run check` allows at most 1,200 KB for the full file, and 600 KB for the phone file.
 
@@ -205,7 +208,7 @@ So a city can have many detailed landmarks and still open quickly. `places/gb/lo
 - `building` is the landmark's map id. `replaces` lists any other map ids the model stands in for. Add `"partly": true` (`--partly`) when it covers only one wing, so the rest of the building stays. Check that the wing's old block doesn't show through. Add `"open": true` (`--open`) when people walk through or under it, such as the canopy over Fremont Street in Las Vegas. Otherwise the whole model stops them.
 - `at` is the model's own spot, as `[lat, lon]`.
 - `corners` holds `[east, up, north]` for each corner in whole decimeters from that spot. Each corner is written as the difference from the one before it.
-- `faces` is a list of `["#cdc3b1", "stone", 0, 1, 2, ...]`: a color, a kind (`plain`, `windows`, `glass`, `stone`, `bands`, or `lit`, which glows after dark), then three corner numbers for each triangle.
+- `faces` is a list of `["#cdc3b1", "stone", 0, 1, 2, ...]`: a color, a kind (`plain`, `windows`, `glass`, `stone`, `bands`, `lit`, which glows after dark, or `flood`, which stands in white floodlight), then three corner numbers for each triangle.
 - A bridge also needs `road`, with its `height` above the map's zero, its `width`, and the two `ends`, so the map's own road runs across it. If you measured the road, add `along`: its middle line from one side to the other, as `[lat, lon, height]` in meters above the map's zero. `npm run roads` and `npm run new` then lay the map's road on those heights, and leave out the map's own posts between the two `ends`, where the model has piers. The line may go on past the ends, over an approach that you measured too. Run `npm run roads` after adding it. Heights must be within 200 m of the map's lowest ground.
 - `source`, `license` and `notes` are required. The license must be an open one. Credit the project in `sources` in `place.json`, and keep its notice in `DATA-LICENSE.md`.
 - `near` is true when the model has a detailed version. One light model can be at most 600 KB.
@@ -273,6 +276,7 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - **For a big city, download the map first.** The free service isn't meant for that much data. Get a `.osm.pbf` file of the area from [BBBike](https://download.bbbike.org/osm/bbbike/) or [Geofabrik](https://download.geofabrik.de/), keep it in `.cache/`, and add `--extract .cache/NewYork.osm.pbf`.
 - Then set `style` in `place.json` to one from `packages/opencities/src/engine/styles.ts`, or add a new style there.
 - Set the opening view so people see the best-known landmark first: `"view": { "at": [lat, lon], "facing": 90, "distance": 1500, "rise": 0.3 }`. `facing` is a compass direction in degrees, and `rise` is how far the camera looks down, from 0.07 to 1.45.
+- **A tower whose lights tell the weather,** such as the one on the Walker Center in Salt Lake City, goes in `beacons` in `place.json`: `[{ "at": [lat, lon], "low": 69, "high": 88, "wide": 7, "source": "https://..." }]`, in meters above the street. After dark it is blue when it is sunny, red when it rains, and flashes red when it snows.
 - People start walking in the middle of that view. To choose a better spot, add `"walk": { "at": [lat, lon], "facing": 25 }`, with `"rise": -0.2` to look up at something tall, at a well-known spot in the open where people see the skyline or a landmark right away, never beside a wall or in deep shade.
 - With the site running, `node site/scripts/pictures.mjs us/portland` makes the place's card and share pictures. Run it again after changing the view.
 - **Next to a place we already have?** The two maps join by themselves. Follow "When people can't get from one city to the next" in `BUILDING.md` to check it.

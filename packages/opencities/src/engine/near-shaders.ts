@@ -14,7 +14,7 @@ export const nearVertex = /* glsl */ `
   }
 `;
 
-/** 0 stone blocks, 1 smooth stone, 2 brick, 3 slate and lead, 4 paint, 5 metal, 6 gold, 7 dull things, 8 glass, 9 lamps, 10 a picture that is lit after dark, 11 any other picture, 12 neon, which glows in its own color. */
+/** 0 stone blocks, 1 smooth stone, 2 brick, 3 slate and lead, 4 paint, 5 metal, 6 gold, 7 dull things, 8 glass, 9 lamps, 10 a picture that is lit after dark, 11 any other picture, 12 neon, which glows in its own color, 13 stone blocks in white floodlight after dark. */
 export const nearFragment = /* glsl */ `
   ${fog}
   ${sunlight}
@@ -60,21 +60,21 @@ export const nearFragment = /* glsl */ `
       cover = mix(clamp((c.a - 0.5) / max(fwidth(c.a), 0.001) + 0.5, 0.0, 1.0), c.a, max(blur, smoothstep(0.02, 0.1, max(length(dx), length(dy)))));
       if (cover < 0.05) discard;
       paint *= c.rgb; rough = 0.5; lamp = 0.9;
-    } else if (vKind <= 3 || vKind == 7) {
+    } else if (vKind <= 3 || vKind == 7 || vKind == 13) {
       // Weather: broad patches, streaks under ledges, and a fine grain up close.
       float broad = noise(vNear * 0.21) * 0.6 + noise(vNear * 0.9) * 0.4, grain = 1.0 - smoothstep(0.03, 0.12, px);
       paint *= 0.95 + 0.2 * broad;
       // Limestone is warmer than the open sky makes it look.
-      if (vKind < 2) paint = pow(paint, vec3(0.86)) * vec3(1.03, 1.0, 0.94);
+      if (vKind < 2 || vKind == 13) paint = pow(paint, vec3(0.86)) * vec3(1.03, 1.0, 0.94);
       if (wall) paint *= 1.0 - 0.12 * smoothstep(0.55, 0.85, noise(vNear * vec3(1.1, 0.1, 1.1)));
       if (grain > 0.0) paint *= 1.0 + (noise(vNear * 11.0) - 0.5) * 0.16 * grain;
-      if (wall && (vKind == 0 || vKind == 2)) {
-        vec2 block = vKind == 0 ? vec2(1.1, 0.42) : vec2(0.225, 0.075);
+      if (wall && (vKind == 0 || vKind == 2 || vKind == 13)) {
+        vec2 block = vKind != 2 ? vec2(1.1, 0.42) : vec2(0.225, 0.075);
         float row = floor(at.y / block.y), sharp = 1.0 - smoothstep(block.y * 0.16, block.y * 0.5, px);
         if (sharp > 0.0) {
           vec2 q = vec2(at.x / block.x + mod(row, 2.0) * 0.5, at.y / block.y), f = fract(q), gap = min(f, 1.0 - f) * block;
           float joint = 1.0 - smoothstep(0.0, max(block.y * 0.06, px * 1.2), min(gap.x, gap.y)), one = hash(vec3(floor(q.x), row, 5.0));
-          paint *= 1.0 + (one - 0.5) * (vKind == 0 ? 0.13 : 0.36) * sharp;
+          paint *= 1.0 + (one - 0.5) * (vKind != 2 ? 0.13 : 0.36) * sharp;
           paint *= 1.0 - joint * 0.26 * sharp;
         }
       }
@@ -126,6 +126,8 @@ export const nearFragment = /* glsl */ `
       if (vKind == 10) lit = mix(lit, paint * vec3(1.0, 0.95, 0.82), uNight * lamp);
       else if (vKind == 9) lit = mix(lit, mix(paint, warm, 0.42) * (0.78 + 0.37 * abs(n.x * 0.8 + n.z * 0.6)), uNight);
       else if (vKind == 12) lit = mix(lit, paint * (0.80 + 0.22 * abs(n.x * 0.8 + n.z * 0.6) + 0.16 * n.y + 0.22 * exp(-max(over, 0.0) / 5.0)), uNight);
+      // Lamps on the ground all around, so what faces up or hides in a corner stays darker and every ledge shows.
+      else if (vKind == 13) lit = mix(lit, paint * vec3(0.98, 1.0, 1.03) * (0.64 + 0.36 * abs(n.x * 0.8 + n.z * 0.6)) * mix(0.38, 1.0, open) * (1.0 - 0.45 * max(n.y, 0.0)) * (0.9 + 0.22 * exp(-max(over, 0.0) / 16.0)), uNight);
       else if (vKind == 8) lit += warm * lamp * uNight * 0.7;
       else lit += paint * vec3(1.0, 0.72, 0.42) * uNight * (0.22 + 0.5 * exp(-max(over, 0.0) / 22.0)) * mix(0.35, 1.0, open) * (0.65 - 0.35 * n.y);
     }

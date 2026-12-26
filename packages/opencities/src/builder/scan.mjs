@@ -31,13 +31,16 @@ export function withHigh(other, high, n) {
   return other;
 }
 
+/** Scans of the forests around a city that also claim its edge. This one, from 2023, holds a third of Draper's houses at the foot of the Wasatch, and its heights start from another zero, 17 m lower than the scan of the whole valley. */
+const WOODS = new Set(["NV_USFSR4_2_D23"]);
+
 /** The newest public scan that covers a spot, or null. */
 export async function newestScan([lat, lon]) {
   const own = OWN.find(({ box: [s, w, n, e] }) => lat > s && lat < n && lon > w && lon < e);
   if (own) return { name: own.name, year: own.year, source: own.source };
   const all = await getJson("https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson");
   const holds = (g) => (g.type === "MultiPolygon" ? g.coordinates : [g.coordinates]).some(([outer]) => inside([lon, lat], outer));
-  const found = all.features.filter((f) => holds(f.geometry)).map((f) => ({ name: f.properties.name, year: yearOf(f.properties.name), source: US }));
+  const found = all.features.filter((f) => !WOODS.has(f.properties.name) && holds(f.geometry)).map((f) => ({ name: f.properties.name, year: yearOf(f.properties.name), source: US }));
   return found.sort((a, b) => b.year - a.year)[0] ?? null;
 }
 

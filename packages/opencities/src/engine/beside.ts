@@ -21,13 +21,20 @@ export type Neighbor = Area & { name: string };
 type City = Awaited<ReturnType<typeof buildCity>>;
 type Eye = { x: number; z: number; angle: number; half: number };
 
+const boxes = new WeakMap<object, number[]>();
+/** Whether a spot is inside the box around a border. Every building and tree asks, and most are far outside a neighbor's. */
+function near(border: NonNullable<Area["border"]>, [lat, lon]: readonly [number, number]) {
+  let b = boxes.get(border);
+  if (!b) { b = [Infinity, Infinity, -Infinity, -Infinity]; for (const ring of border) for (const [y, x] of ring) b = [Math.min(b[0], y), Math.min(b[1], x), Math.max(b[2], y), Math.max(b[3], x)]; boxes.set(border, b); }
+  return lat >= b[0] && lon >= b[1] && lat <= b[2] && lon <= b[3];
+}
 /** Which city a spot belongs to, and usually which map draws it: the real border first, and then the map that reaches furthest past it. The first one gets what nobody covers. */
 export function ownerOf(areas: Area[], at: [lat: number, lon: number]) {
   let best = 0, score = -Infinity, home = false;
   areas.forEach((a, i) => {
     const deep = inside(a, at);
     if (deep < 0) return;
-    const far = a.border && !a.link ? within(a.border, at) : -1, own = far >= 0;
+    const far = a.border && !a.link && near(a.border, at) ? within(a.border, at) : -1, own = far >= 0;
     if ((own && !home) || (own === home && (own ? far : deep) > score)) { best = i; score = own ? far : deep; home = own; }
   });
   return best;
@@ -163,7 +170,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     if (quit()) return;
     const from = (a: [number, number]): [number, number] => { const [e, n] = flatten(theirPlace.center)(a); return [e / 2, n / 2]; }, { near: close, mid } = theirPlace.photoSpots ?? {};
     const looked = [close, mid, theirPlace.view?.at, theirPlace.walk?.at].flatMap((a) => (a ? [from(a)] : [])).map(([e, n]): [number, number] => [e, -n]);
-    const city = await buildCity(data, STYLES[theirPlace.style] ?? STYLES.city, { base: folder, photos: theirPlace.photos, spots: { ...(close && { near: from(close) }), ...(mid && { mid: from(mid) }) }, ...(theirPlace.photoSpots && looked.length && { focus: looked }), left: drivesLeft(theirPlace.id), ...(theirPlace.lit && { lights: theirPlace.center }), first: true, stream: plan.stream === true }, rest);
+    const city = await buildCity(data, STYLES[theirPlace.style] ?? STYLES.city, { base: folder, photos: theirPlace.photos, spots: { ...(close && { near: from(close) }), ...(mid && { mid: from(mid) }) }, ...(theirPlace.photoSpots && looked.length && { focus: looked }), left: drivesLeft(theirPlace.id), ...(theirPlace.lit && { lights: theirPlace.center }), ...(theirPlace.merry && { christmas: theirPlace.center }), ...(theirPlace.beacons && { beacons: { center: theirPlace.center, list: theirPlace.beacons } }), first: true, stream: plan.stream === true }, rest);
     if (quit()) return city.dispose();
     let shown = false;
     const coming = bringIn({
